@@ -199,11 +199,21 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
 
 /* ---------- Leif in action (onboarding call video) ---------- */
 .call .display { font-size: clamp(44px, calc(var(--u) * 5.2), 104px); }
+.call-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(24px, calc(var(--u) * 4), 80px); }
 .call-lede { margin-top: clamp(8px, calc(var(--vh1) * 1.6), 24px); }
-.call-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, calc(var(--vh1) * 2.2), 28px); margin-top: clamp(16px, calc(var(--vh1) * 3), 44px); padding: clamp(14px, calc(var(--vh1) * 2.4), 36px) 0; }
-.call-stage > .tintblob { position: absolute; left: 50%; top: 0; width: min(1100px, 96vw); height: 100%; transform: translateX(-50%); z-index: 0; }
-.call-phone { z-index: 1; width: clamp(200px, min(66vw, calc(var(--vh1) * 25)), 320px); }
-.call-phone > video { width: 100%; height: 100%; object-fit: cover; border-radius: 11% / 5.1%; background: #f3f6ea; }
+.call-copy { position: relative; z-index: 2; }
+.call-copy .body { margin-top: clamp(14px, calc(var(--vh1) * 2.4), 32px); max-width: 44ch; line-height: 1.6; }
+.call-copy .call-aside { margin-top: clamp(10px, calc(var(--vh1) * 1.6), 20px); opacity: .7; }
+.call-stage { justify-self: center; position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, calc(var(--vh1) * 2), 26px); padding: clamp(10px, calc(var(--vh1) * 1.6), 24px) clamp(24px, calc(var(--u) * 4), 80px); }
+.call-stage > .tintblob { position: absolute; left: 50%; top: 4%; width: calc(var(--call-w) * 1.9); max-width: 100vw; height: 80%; transform: translateX(-50%); z-index: 0; }
+/* .phone padding is a % of the containing block's width, which here is the stage, not the phone; size the bezel from the phone width instead */
+.call-stage { --call-w: clamp(240px, min(80vw, calc(var(--vh1) * 34)), 400px); }
+.call-phone { z-index: 1; width: var(--call-w); aspect-ratio: auto; padding: calc(var(--call-w) * .034); /* inner screen at the video's 640x1392 */ height: calc(var(--call-w) * (.932 * 1392 / 640 + .068)); }
+.call-phone > video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 11% / 5.1%; background: #f3f6ea; }
+@media (max-width: 1000px) {
+  .call-grid { grid-template-columns: 1fr; row-gap: clamp(20px, calc(var(--vh1) * 3), 40px); }
+  .call-stage { --call-w: min(78vw, 340px); }
+}
 .call-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; transform: translate(-50%, -50%); border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; background: var(--gold); color: var(--forest); box-shadow: 0 12px 28px -10px rgba(38,66,8,.45); cursor: pointer; transition: transform .2s; }
 .call-play[hidden] { display: none; }
 .call-play svg { width: 34px; height: 34px; margin-left: 4px; }
