@@ -1,6 +1,6 @@
 /* =====================================================================
    CAROUSEL SCREENS: edit this list to change which app screens appear.
-   Each entry is one phone in the "the solution" carousel, in order.
+   Each entry is one phone in the "meet the app" carousel, in order.
      src:     image path, relative to index.html (720 px wide works well)
      alt:     description for screen readers
    ===================================================================== */
