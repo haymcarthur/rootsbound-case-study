@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RootsBound · Brand case study</title>
 <script>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(q.get('vh'))d.style.setProperty('--vh',q.get('vh')+'px');if(!q.get('static'))d.classList.add('js');})();</script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261210c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261211a">
 </head>
 <body>
 
@@ -403,6 +403,26 @@
   </div>
 </section>
 
+<!-- ================= LEIF IN ACTION (onboarding call video) ================= -->
+<section class="section call" id="call">
+  <div class="wrap screen">
+    <h2 class="display reveal">leif in action</h2>
+    <p class="lede reveal call-lede">The onboarding call, start to finish.</p>
+    <div class="call-stage reveal">
+      <svg class="tintblob" viewBox="0 0 1240 820" preserveAspectRatio="none" aria-hidden="true"><path fill="#E8F0D3" d="M1236 420C1248 560 1150 700 960 770C770 840 470 830 270 770C80 714 -10 600 2 450C14 300 60 170 230 90C400 10 640 -10 860 20C1080 50 1224 280 1236 420Z"/></svg>
+      <div class="phone call-phone">
+        <video id="callvideo" src="assets/video/onboarding-call.mp4" poster="assets/video/onboarding-call-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="Screen recording of the RootsBound onboarding call: Leif calls, learns about the kid, shows how points and leaves work, Nora says hi, a call time is set, and the first leaf grows on the tree"></video>
+        <button class="call-play" id="callplay" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+      </div>
+      <button class="call-sound" id="callsound" type="button" aria-pressed="false" aria-controls="callvideo">
+        <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="call-sound-label">Hear the conversation</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ================= THANK YOU (Figma node 401:554) ================= -->
 <section class="thanks" id="thanks">
   <div class="thanks-stage">
@@ -414,6 +434,6 @@
 
 </main>
 
-<script src="assets/js/site.js?v=20261210c"></script>
+<script src="assets/js/site.js?v=20261211a"></script>
 </body>
 </html>

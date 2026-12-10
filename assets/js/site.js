@@ -169,6 +169,87 @@ var SCREENS = [
 
 })();
 
+/* ---------- Leif in action: the onboarding call video ----------
+   Plays silently on a loop while on screen (not with reduced motion: the
+   poster and a play button instead). "Hear the conversation" restarts it from
+   the top with sound; while it is unmuted the same button reads "Mute". */
+(function () {
+  'use strict';
+  var v = document.getElementById('callvideo');
+  var btn = document.getElementById('callsound');
+  var playBtn = document.getElementById('callplay');
+  if (!v || !btn || !playBtn) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var label = btn.querySelector('.call-sound-label');
+  var visible = false;
+  // true once the person has asked for playback (or autoplay is allowed);
+  // false after they pause it, so scrolling back doesn't restart it
+  var wanted = !reduce;
+
+  v.removeAttribute('controls');
+  v.muted = true;
+  v.loop = true;
+
+  function setSound(on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    label.textContent = on ? 'Mute' : 'Hear the conversation';
+  }
+  function showPlay(show) { playBtn.hidden = !show; }
+
+  function tryPlay() {
+    var p = v.play();
+    if (p && p.catch) {
+      p.then(function () { showPlay(false); }).catch(function () {
+        // Blocked (autoplay policy, Low Power Mode): fall back to silent, offer a play button.
+        if (!v.muted) { v.muted = true; v.loop = true; setSound(false); return tryPlay(); }
+        showPlay(true);
+      });
+    } else { showPlay(false); }
+  }
+
+  btn.addEventListener('click', function () {
+    if (!v.muted) {
+      // Mute: keep playing, back to the silent loop.
+      v.muted = true; v.loop = true; setSound(false);
+      return;
+    }
+    wanted = true;
+    v.muted = false;
+    // With sound it plays once through, then goes back to the silent loop.
+    v.loop = false;
+    try { v.currentTime = 0; } catch (e) {}
+    setSound(true);
+    tryPlay();
+  });
+
+  playBtn.addEventListener('click', function () { wanted = true; tryPlay(); });
+  v.addEventListener('click', function () {
+    if (v.paused) { wanted = true; tryPlay(); } else { wanted = false; v.pause(); }
+  });
+  v.addEventListener('pause', function () { if (!v.ended) showPlay(true); });
+  v.addEventListener('play', function () { showPlay(false); });
+  v.addEventListener('ended', function () {
+    v.muted = true; v.loop = true; setSound(false);
+    try { v.currentTime = 0; } catch (e) {}
+    if (reduce) { showPlay(true); return; }
+    tryPlay();
+  });
+
+  if (reduce) showPlay(true);
+  // An early play() can be dropped while the file is still loading; try again once it can play.
+  v.addEventListener('canplay', function () { if (wanted && visible && v.paused) tryPlay(); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible) { if (wanted && v.paused) tryPlay(); }
+      else if (!v.paused) { v.pause(); showPlay(false); }
+    }, { threshold: 0.3 }).observe(v);
+  } else if (!reduce) {
+    tryPlay();
+  }
+})();
+
 /* Screenshot helper: index.html?shot=<id>&y=<offset> jumps to a section on load */
 (function () {
   var q = new URLSearchParams(location.search);
