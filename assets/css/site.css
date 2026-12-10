@@ -152,13 +152,13 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
 
 /* ---------- Solution (the direction): framing line + four path cards ---------- */
 .solution .intro-grid { margin-top: clamp(12px, calc(var(--vh1) * 2), 32px); }
+.solution .paths { margin-top: clamp(28px, calc(var(--vh1) * 5), 72px); }
 .solution .intro-grid .body { max-width: 52ch; line-height: 1.6; }
 .solution-note { margin-top: clamp(24px, calc(var(--vh1) * 5), 72px); }
 .paths { list-style: none; margin: clamp(8px, calc(var(--vh1) * 1.4), 18px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 28px); counter-reset: path; }
 .path { position: relative; background: var(--tint); border-radius: clamp(22px, 2vw, 34px); padding: clamp(20px, calc(var(--vh1) * 3), 40px) clamp(20px, 1.8vw, 32px) clamp(22px, calc(var(--vh1) * 3.4), 44px); counter-increment: path; }
 .path::after { content: counter(path, decimal-leading-zero); position: absolute; top: clamp(18px, calc(var(--vh1) * 2.6), 34px); right: clamp(20px, 1.8vw, 32px); font-size: var(--fs-kicker); font-weight: 700; letter-spacing: 0.14em; color: var(--orange); }
-.path-icon { display: block; width: clamp(44px, calc(var(--u) * 4.4), 72px); height: clamp(44px, calc(var(--u) * 4.4), 72px); }
-.path h3 { margin-top: clamp(10px, calc(var(--vh1) * 1.8), 22px); font-size: clamp(19px, calc(var(--u) * 1.45), 27px); font-weight: 700; line-height: 1.2; color: var(--forest); text-wrap: balance; }
+.path h3 { margin-top: 0; padding-right: 2.4em; font-size: clamp(19px, calc(var(--u) * 1.45), 27px); font-weight: 700; line-height: 1.2; color: var(--forest); text-wrap: balance; }
 .path p { margin-top: 8px; font-size: var(--fs-body); line-height: 1.5; text-wrap: pretty; }
 .path.payoff { background: var(--leaf); }
 .path.payoff::after { color: var(--forest); }
