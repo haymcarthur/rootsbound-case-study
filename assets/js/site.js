@@ -89,7 +89,7 @@ var SCREENS = [
       var w = slides[0].offsetWidth;
       // Same visible gap between every adjacent pair of phones, measured
       // edge to edge after scaling, so neighbors never crowd the center.
-      var gap = w * 0.24;
+      var gap = w * (window.innerWidth <= 700 ? 0.12 : 0.24);
       function scaleAt(a) { return a === 0 ? 1.08 : a === 1 ? 0.84 : 0.7; }
       var xs = [0];
       for (var k = 1; k <= n; k++) xs[k] = xs[k - 1] + w * scaleAt(k - 1) / 2 + gap + w * scaleAt(k) / 2;
