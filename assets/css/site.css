@@ -1,0 +1,372 @@
+/* RootsBound brand case study */
+@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/Figtree-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Give You Glory"; src: url("../fonts/GiveYouGlory.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --leaf: #8DB324;
+  --forest: #264208;
+  --logo: #224302;
+  --gold: #FFC21A;
+  --orange: #F26B1D;
+  --white: #FFFFFF;
+  --tint: #E8F0D3;
+  --tint-line: #C7D99E;
+  --guide: #2F80ED;
+
+  --maxw: 1440px;
+  --gutter: clamp(32px, 5vw, 96px);
+  /* one "unit": 1% of the width or 1.6% of the height, whichever is smaller,
+     so type and art shrink on short screens (1440x900, 1280x800) */
+  --vh1: var(--vh, 1vh);
+  --u: min(1vw, calc(var(--vh1) * 1.6));
+  --screen-h: calc(var(--vh1) * 100);
+  --section-y: clamp(40px, calc(var(--vh1) * 7), 96px);
+
+  --fs-display: clamp(52px, calc(var(--u) * 6.2), 120px);
+  --fs-h2: clamp(30px, calc(var(--u) * 2.9), 54px);
+  --fs-lede: clamp(22px, calc(var(--u) * 2.1), 38px);
+  --fs-body: clamp(16px, calc(var(--u) * 1.2), 21px);
+  --fs-small: clamp(12px, calc(var(--u) * 0.82), 15px);
+  --fs-kicker: clamp(12px, calc(var(--u) * 0.85), 16px);
+  --fs-note: clamp(26px, calc(var(--u) * 2.2), 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: "Figtree", system-ui, -apple-system, sans-serif;
+  color: var(--forest);
+  background: var(--white);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+img, video, svg { display: block; max-width: 100%; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 700; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); position: relative; }
+.section { position: relative; }
+/* every block is one screen tall at most, centered vertically */
+.screen { min-height: var(--screen-h); display: flex; flex-direction: column; justify-content: center; padding-top: var(--section-y); padding-bottom: var(--section-y); }
+
+.display {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--leaf);
+}
+.display.dark { color: var(--forest); }
+/* headings and subtitles: no forced breaks, balanced lines when they wrap */
+.body, .step p { text-wrap: pretty; }
+.display, .h2, .lede, .sub, .step h3, .stat-text, .stat-src { text-wrap: balance; }
+.kicker {
+  font-size: var(--fs-kicker);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+.kicker b { margin-right: 0.6em; }
+.h2 { font-size: var(--fs-h2); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
+.lede { font-size: var(--fs-lede); font-weight: 500; line-height: 1.16; letter-spacing: -0.01em; }
+.body { font-size: var(--fs-body); line-height: 1.7; max-width: 46ch; }
+.sub { margin-top: 12px; max-width: none; }
+.note { font-family: "Give You Glory", cursive; color: var(--orange); font-size: var(--fs-note); line-height: 1.25; font-weight: 400; }
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(48px, 6vw, 140px);
+  align-items: start;
+  margin-top: clamp(24px, calc(var(--vh1) * 4), 56px);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.js .reveal { opacity: 0; transform: translateY(48px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Blobs ---------- */
+.blob { position: relative; display: grid; place-items: center; aspect-ratio: 300 / 299; }
+.blob > svg.shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: breathe 7s ease-in-out infinite; animation-delay: var(--bd, 0s); transform-origin: 50% 50%; }
+.blob > *:not(svg) { position: relative; z-index: 1; }
+@keyframes breathe {
+  0%, 100% { transform: rotate(var(--r, 0deg)) scale(1); }
+  50% { transform: rotate(calc(var(--r, 0deg) + 4deg)) scale(1.045, 0.97); }
+}
+
+/* ---------- Sparkles ---------- */
+.sparkle { position: absolute; width: var(--s, 120px); pointer-events: none; animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--td, 0s); z-index: 3; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  45% { transform: scale(0.72) rotate(14deg); opacity: 0.85; }
+  60% { transform: scale(1.12) rotate(-6deg); opacity: 1; }
+}
+
+/* ---------- Hero (Figma node 413:3402, 1391 x 982 frame) ---------- */
+.hero { position: relative; height: var(--screen-h); min-height: 560px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-stage { position: relative; width: min(100vw, calc(var(--screen-h) * 1391 / 982)); aspect-ratio: 1391 / 982; container-type: inline-size; }
+.hero-stage > * { position: absolute; }
+.hero-arc { left: 60.24%; top: 23.45%; width: 153.23%; height: 100.4%; transform: translate(-50%, -50%) rotate(15.27deg); background: var(--tint); border-radius: 50%; }
+.hero-leif { left: 69.45%; top: 34.32%; width: 30.55%; height: 64.97%; object-fit: cover; }
+.hero-card { height: auto; }
+.c-record { left: 54.92%; top: 9.67%; width: 20.2%; }
+.c-compare { left: 54.92%; top: 34.32%; width: 18.84%; }
+.c-map { left: 65.35%; top: 21.59%; width: 22.07%; }
+.hero-logo { left: 5.03%; top: 26.8%; width: 27.6%; transform: translateY(-50%); }
+.hero-title { left: 5.03%; top: 35.13%; width: 48.9%; font-size: 6.9cqw; font-weight: 600; line-height: 1.05; letter-spacing: 0; color: #0E1A18; }
+
+/* ---------- About / problem (one screen) ---------- */
+.about .screen { padding-top: clamp(28px, calc(var(--vh1) * 5), 72px); padding-bottom: clamp(28px, calc(var(--vh1) * 5), 72px); }
+.about .display { font-size: clamp(44px, calc(var(--u) * 5.2), 104px); }
+.about .intro-grid { margin-top: clamp(14px, calc(var(--vh1) * 2.4), 36px); }
+.about .intro-grid .body { max-width: 58ch; line-height: 1.6; }
+.about .problem { margin-top: clamp(20px, calc(var(--vh1) * 4), 60px); }
+.about .kicker { margin-bottom: 0; }
+.about .stats { margin-top: clamp(8px, calc(var(--vh1) * 1.6), 24px); }
+.about .stat .blob { width: min(100%, calc(var(--vh1) * 27), 320px); container-type: inline-size; }
+.about .stat-num { font-size: 26cqw; }
+.about .stat-text { margin-top: clamp(8px, calc(var(--vh1) * 1.6), 20px); max-width: 34ch; }
+.about .stat-src { margin-top: 6px; max-width: 40ch; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 80px); margin-top: 20px; }
+.stat .blob { width: min(100%, calc(var(--vh1) * 40), 360px); }
+.stat-num { font-size: clamp(54px, calc(var(--u) * 5.6), 104px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.stat.gold .stat-num, .stat.light .stat-num { color: var(--forest); }
+.stat-pair { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stat-pair .pair-vs { font-size: 0.42em; font-weight: 700; letter-spacing: -0.01em; }
+.stat-quote { font-family: "Give You Glory", cursive; font-size: clamp(36px, 2.7vw, 52px); line-height: 1.22; text-align: center; width: 78%; color: var(--forest); }
+.stat-text { margin-top: clamp(14px, calc(var(--vh1) * 2.4), 26px); font-size: var(--fs-body); line-height: 1.5; max-width: 28ch; }
+.stat-src { margin-top: 10px; max-width: 34ch; line-height: 1.45; font-size: var(--fs-small); color: #6E7E55; }
+.pop { display: inline-block; }
+.js .stat .pop { transform: scale(0.4); opacity: 0; transition: transform .8s cubic-bezier(.3,1.6,.5,1), opacity .5s; transition-delay: .35s; }
+.js .stat.in .pop { transform: none; opacity: 1; }
+
+/* ---------- Solution ---------- */
+.solution > .screen { padding-top: clamp(28px, calc(var(--vh1) * 5), 72px); padding-bottom: clamp(16px, calc(var(--vh1) * 2.5), 40px); }
+.solution .intro-grid { margin-top: clamp(12px, calc(var(--vh1) * 2), 32px); }
+.solution .intro-grid .body { max-width: 62ch; line-height: 1.6; }
+.carousel-zone { position: relative; overflow-x: clip; margin-top: clamp(8px, calc(var(--vh1) * 1.2), 20px); padding: clamp(10px, calc(var(--vh1) * 1.6), 28px) 0 clamp(8px, calc(var(--vh1) * 1.4), 22px); }
+.carousel-zone > .tintblob { position: absolute; left: 50%; top: 0; width: min(1500px, 96vw); height: 100%; transform: translateX(-50%); z-index: 0; }
+.carousel { position: relative; z-index: 1; outline: none; }
+/* center phone is drawn at 1.08x, so the viewport is a little taller than one phone */
+.carousel-viewport { position: relative; --phone-w: clamp(140px, min(17vw, calc(var(--vh1) * 22.5)), 300px); height: calc(var(--phone-w) * 2.174 * 1.1); touch-action: pan-y; user-select: none; }
+.slide { position: absolute; left: 50%; top: 50%; width: var(--phone-w); transition: transform .8s cubic-bezier(.22,.8,.22,1), opacity .6s ease, filter .6s ease; will-change: transform; cursor: pointer; }
+.slide.center { cursor: default; }
+.phone {
+  position: relative; width: 100%; aspect-ratio: 1206 / 2622;
+  border-radius: 13% / 6%;
+  padding: 3.4%;
+  background: linear-gradient(145deg, #F7FAEF, #DCE6C3);
+  box-shadow: 0 0 0 1.5px #CBD9A6 inset, 0 30px 60px -20px rgba(38,66,8,.35), 0 10px 24px -12px rgba(38,66,8,.25);
+}
+.phone > img { width: 100%; height: 100%; object-fit: cover; border-radius: 11% / 5.1%; background: #f3f6ea; }
+.carousel-controls { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(6px, calc(var(--vh1) * 1), 14px); }
+.arrow { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1.5px solid var(--tint-line); background: #fff; color: var(--forest); display: grid; place-items: center; cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+.arrow:hover { transform: scale(1.08); background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.arrow:focus-visible, .dot:focus-visible, .carousel:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 99px; border: 0; padding: 0; background: var(--tint-line); cursor: pointer; transition: width .35s, background .35s; }
+.dot.active { width: 20px; background: var(--leaf); }
+
+
+/* ---------- Brand direction ---------- */
+.direction { background: var(--tint); }
+.wave { position: relative; display: block; width: 100%; height: clamp(60px, 7vw, 140px); }
+.wave.top { margin-bottom: -2px; }
+.wave.bottom { margin-top: -2px; }
+.direction-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 4vw, 96px); align-items: center; margin-top: clamp(8px, calc(var(--vh1) * 1.5), 32px); }
+/* Paragraph sits right under the title (same gap as "the solution" intro);
+   the grid keeps its own top margin so the cluster stays put. */
+.dir-copy { align-self: start; margin-top: calc(clamp(12px, calc(var(--vh1) * 2), 32px) - clamp(8px, calc(var(--vh1) * 1.5), 32px)); max-width: 30ch; font-size: clamp(18px, calc(var(--u) * 1.4), 24px); line-height: 1.6; }
+/* "Words around Leif": one box measured in --c (its height). Leif stands in the
+   middle; the four values float close around him at different sizes, two tucked
+   behind his edges and two overlapping his arm and foot, never his face. */
+.dir-cluster { --c: clamp(400px, min(calc(var(--vh1) * 74), 50vw), 680px); position: relative; height: var(--c); width: calc(var(--c) * 1.22); }
+.dir-leif { position: absolute; z-index: 2; height: calc(var(--c) * 0.94); width: auto; left: calc(var(--c) * 0.31); top: calc(var(--c) * 0.02); }
+.dir-cluster .blob { position: absolute; width: var(--bw); transform: rotate(var(--tilt, 0deg)); }
+.dir-cluster .blob > svg.shape { animation: none; transform: rotate(var(--r, 0deg)); }
+.dir-cluster .value-word { font-size: calc(var(--bw) * 0.2); font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1; }
+.dir-cluster .v-genuine { --bw: calc(var(--c) * 0.38); left: calc(var(--c) * 0.08); top: calc(var(--c) * 0.08); --tilt: -6deg; z-index: 1; }
+.dir-cluster .v-bright { --bw: calc(var(--c) * 0.27); left: calc(var(--c) * 0.78); top: calc(var(--c) * 0.07); --tilt: 5deg; z-index: 1; }
+.dir-cluster .v-simple { --bw: calc(var(--c) * 0.29); left: calc(var(--c) * 0.15); top: calc(var(--c) * 0.58); --tilt: 4deg; z-index: 3; }
+.dir-cluster .v-fun { --bw: calc(var(--c) * 0.33); left: calc(var(--c) * 0.77); top: calc(var(--c) * 0.59); --tilt: -4deg; z-index: 3; }
+
+/* ---------- Identity ---------- */
+.identity .display + .subhead { margin-top: clamp(16px, calc(var(--vh1) * 3), 48px); }
+.sketches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 64px); margin-top: clamp(20px, calc(var(--vh1) * 3.5), 56px); }
+.sketch { display: flex; flex-direction: column; align-items: center; }
+.sketch img { width: 100%; max-width: min(240px, calc(var(--vh1) * 24)); }
+.sketch .note { margin-top: 8px; font-size: clamp(30px, calc(var(--u) * 2.6), 48px); }
+.sketch .note.no { text-decoration: line-through; text-decoration-thickness: 3px; }
+.sketch .note.yes { color: var(--leaf); }
+.sketch.chosen img { filter: drop-shadow(0 0 0 transparent); }
+
+/* the Aspen family is always still: no bobbing, waving or hover lift */
+.poses { position: relative; aspect-ratio: 1.42; width: min(100%, calc(var(--screen-h) * 1.42 * 0.8)); margin: 0 auto; }
+.poses .circle { position: absolute; left: 50%; top: 2%; width: 66%; aspect-ratio: 1; transform: translateX(-50%); background: var(--tint); border-radius: 50%; }
+.pose { position: absolute; bottom: 0; }
+.pose.think { left: 2%; width: 27%; bottom: 12%; }
+.pose.neutral { left: 50%; width: 42%; margin-left: -21%; bottom: -2%; }
+.pose.point { right: 1%; width: 27%; bottom: 12%; }
+.pose img { width: 100%; }
+.poses-clip { position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 18% 18%; }
+
+/* Family (still: no idle motion or hover effects) */
+.family-stage { position: relative; margin: clamp(48px, calc(var(--vh1) * 8), 110px) auto clamp(28px, calc(var(--vh1) * 5), 60px); width: min(100%, calc(var(--vh1) * 76)); aspect-ratio: 1536 / 1024; container-type: inline-size; }
+.family-stage .base { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Give You Glory 48 px on the 1172 px family image in Figma (283:1360) */
+.fam-label { position: absolute; font-family: "Give You Glory", cursive; color: var(--orange); font-size: 4.1cqw; font-weight: 400; line-height: 1.25; white-space: nowrap; pointer-events: none; z-index: 5; }
+.l-silas { left: -3.4%; top: 0; text-align: center; }
+.l-levi { left: 31.5%; top: -8.7%; }
+.l-ruth { left: 56.2%; top: -2.6%; }
+.l-bram { left: 93.5%; top: 0; text-align: center; }
+.l-leif { left: 40.1%; top: 96.7%; }
+.l-nora { left: 63.4%; top: 95.5%; }
+
+/* Wordmark */
+.wm-options { margin-top: clamp(24px, calc(var(--vh1) * 5), 72px); width: min(100%, calc(var(--vh1) * 150)); margin-left: auto; margin-right: auto; }
+.wm-options .strike path { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1s ease; }
+.wm-options.in .strike path { stroke-dashoffset: 0; }
+.wm-final { width: min(82%, calc(var(--vh1) * 110), 1040px); margin: clamp(24px, calc(var(--vh1) * 6), 80px) auto 0; }
+
+/* Icon tiles (Figma node 299:136: 200 x 200 tile, 55 px corners, glyph drawn in the same 200 x 200 box) */
+.icon-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 40px); margin: clamp(28px, calc(var(--vh1) * 5), 72px) auto 0; width: min(100%, calc(var(--vh1) * 150)); }
+.tile { text-align: center; }
+.tile .box { position: relative; aspect-ratio: 1; border-radius: 27.5%; overflow: hidden; }
+.tile .box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile p { margin-top: 12px; font-size: clamp(14px, calc(var(--u) * 1.1), 20px); font-weight: 500; }
+.t1 .box { background: #fff; box-shadow: inset 0 0 0 2px var(--leaf); }
+.t2 .box { background: var(--tint); }
+.t3 .box { background: var(--leaf); }
+.t4 .box { background: var(--gold); }
+.t5 .box { background: #fff; box-shadow: inset 0 0 0 2px var(--leaf); --ic-body: var(--leaf); }
+
+/* Lockup diagram */
+.lockup { position: relative; margin: clamp(20px, calc(var(--vh1) * 4), 56px) auto 0; width: min(100%, calc(var(--vh1) * 115)); aspect-ratio: 1151 / 600; container-type: inline-size; }
+.lockup > * { position: absolute; }
+.lockup .bg { inset: 0; width: 100%; height: 100%; }
+.lockup .logo { left: 14.94%; top: 35.7%; width: 70.06%; }
+.g-h { left: 3.5%; width: 93%; height: 2px; background: var(--guide); }
+.g-v { width: 1px; top: 25.4%; height: 42.1%; background: var(--guide); }
+.g-box { border: 1.5px dashed var(--guide); left: 14.94%; top: 34.17%; width: 71.24%; height: 26.33%; }
+.g-x { background: rgba(47,128,237,.22); display: grid; place-items: center; color: var(--guide); font-size: 1.05cqw; font-weight: 700; }
+.g-lbl { color: var(--guide); font-size: 1.3cqw; font-weight: 500; white-space: nowrap; }
+.lockup .arrows { inset: 0; width: 100%; height: 100%; }
+.lockup .arrows path { stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.1s ease .3s; }
+.lockup.in .arrows path { stroke-dashoffset: 0; }
+/* Give You Glory 48 px on the 1151 px diagram in Figma (299:236) */
+.lockup .g-note { font-family: "Give You Glory", cursive; color: var(--orange); font-size: 4.17cqw; font-weight: 400; line-height: 1.25; white-space: nowrap; }
+
+/* Color & type */
+.color-type { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 4vw, 80px); margin-top: clamp(20px, calc(var(--vh1) * 3.5), 56px); align-items: start; }
+.type-card { position: relative; padding: clamp(20px, calc(var(--vh1) * 3.2), 48px) clamp(28px, 3vw, 56px) clamp(24px, calc(var(--vh1) * 3.6), 52px); }
+.type-card > svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.type-card > *:not(svg) { position: relative; z-index: 1; }
+.type-aa { font-size: clamp(96px, calc(var(--u) * 11), 210px); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
+.type-name { font-size: clamp(26px, calc(var(--u) * 2.3), 44px); font-weight: 700; margin-top: 10px; }
+.type-weights { font-size: clamp(13px, calc(var(--u) * 0.95), 17px); margin-top: 2px; }
+.type-alpha { font-size: clamp(15px, calc(var(--u) * 1.2), 22px); line-height: 1.6; margin-top: clamp(10px, calc(var(--vh1) * 2), 22px); letter-spacing: 0.02em; }
+.type-gyg { font-size: clamp(19px, calc(var(--u) * 1.6), 28px); font-weight: 700; margin-top: clamp(12px, calc(var(--vh1) * 2.4), 26px); }
+.type-card .note { margin-top: 10px; font-size: clamp(30px, calc(var(--u) * 2.6), 48px); }
+.swatches { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 0.6fr); gap: clamp(10px, calc(var(--vh1) * 1.6), 18px) 20px; align-items: center; }
+.swatch { position: relative; padding: clamp(10px, calc(var(--vh1) * 1.7), 20px) 26px clamp(12px, calc(var(--vh1) * 1.9), 22px); grid-column: 1 / span 2; }
+.swatch > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; }
+.swatch > div { position: relative; z-index: 1; }
+.swatch .nm { font-size: clamp(14px, calc(var(--u) * 1.05), 20px); line-height: 1.3; }
+.swatch .hex { font-size: clamp(22px, calc(var(--u) * 1.9), 36px); font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; }
+.swatch .rgb { font-size: clamp(13px, calc(var(--u) * 1), 19px); white-space: nowrap; line-height: 1.3; }
+.swatch.half { padding: clamp(10px, calc(var(--vh1) * 1.7), 20px) 20px clamp(12px, calc(var(--vh1) * 1.9), 22px); }
+.swatch.half { grid-column: auto; }
+.swatch.leaf, .swatch.orange { color: var(--forest); }
+.swatch.leaf .nm, .swatch.leaf .rgb { color: var(--forest); }
+.swatch.forest { color: #fff; }
+.swatch.orange { color: #fff; }
+.swatch.gold { color: var(--forest); }
+.swatch.leaf { color: var(--forest); }
+/* Give You Glory 30/34 px in Figma (303:158) */
+.fam-note { white-space: nowrap; font-family: "Give You Glory", cursive; color: var(--orange); font-size: clamp(20px, calc(var(--u) * 2.1), 34px); font-weight: 400; line-height: 1.13; }
+.fam-note s { text-decoration-thickness: 2px; }
+.fam-note.empty { visibility: hidden; }
+
+/* ---------- Out in the world ---------- */
+.world-lede { margin-top: clamp(8px, calc(var(--vh1) * 1.6), 24px); }
+/* same width as the title; the section is one screen tall and the two rows
+   (2 : 1) share whatever height is left under the title */
+.world .screen { height: var(--screen-h); min-height: 0; justify-content: flex-start; }
+.bento { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(12px, 1.4vw, 24px); margin-top: clamp(16px, calc(var(--vh1) * 3), 44px); width: 100%; }
+.mock { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.mock .frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: clamp(22px, 2vw, 34px); background: var(--tint); }
+.mock img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.mock:hover img { transform: scale(1.06); }
+.mock.big { grid-column: 1 / span 2; }
+.mock.tall { grid-column: 3; }
+.mock.tall img { object-position: 50% 30%; }
+
+/* ---------- How it came together ---------- */
+/* five steps in a row; badges 2 and 4 sit lower so the dotted path between
+   them reads as a winding trail. --b is the badge size, --dip the offset. */
+.process-lede { margin-top: clamp(12px, calc(var(--vh1) * 2), 32px); max-width: 32ch; }
+.steps-wrap { --b: clamp(64px, calc(var(--u) * 7), 120px); --dip: calc(var(--b) * 0.42); --gap: clamp(16px, 1.8vw, 32px); position: relative; margin-top: clamp(28px, calc(var(--vh1) * 6), 88px); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, calc(var(--vh1) * 4), 48px) var(--gap); position: relative; z-index: 1; }
+.steps-path { position: absolute; z-index: 0; top: calc(var(--b) / 2); height: var(--dip); left: calc((100% - 4 * var(--gap)) / 10); width: calc(100% - (100% - 4 * var(--gap)) / 5); max-width: none; overflow: visible; }
+.step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.step:nth-child(even) { padding-top: var(--dip); }
+.stepnum { width: var(--b); }
+.stepnum > svg.shape { animation: none; transform: rotate(var(--r, 0deg)); }
+.stepnum span { font-size: calc(var(--b) * 0.42); font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.step h3 { margin-top: clamp(14px, calc(var(--vh1) * 2.4), 28px); font-size: clamp(19px, calc(var(--u) * 1.45), 27px); font-weight: 700; line-height: 1.2; color: var(--forest); }
+.step p { margin-top: 8px; font-size: var(--fs-body); line-height: 1.5; max-width: 25ch; }
+
+/* ---------- Thank you (Figma node 401:554, 1391 x 550 frame) ---------- */
+.thanks { position: relative; overflow: hidden; display: flex; justify-content: center; }
+.thanks-stage { position: relative; width: min(100vw, calc(var(--screen-h) * 1391 / 550)); aspect-ratio: 1391 / 550; container-type: inline-size; }
+.thanks-stage > * { position: absolute; }
+.thanks-arc { left: 43.89%; top: 110.2%; width: 153.2%; height: 179.3%; transform: translate(-50%, -50%) rotate(22.06deg); background: var(--tint); border-radius: 50%; }
+.thanks-title { left: 50%; top: 25.3%; transform: translateX(-50%); margin: 0; font-size: 11.5cqw; font-weight: 700; color: var(--leaf); letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; }
+.js .thanks-title.reveal { transform: translate(-50%, 48px); }
+.js .thanks-title.reveal.in { transform: translateX(-50%); }
+.thanks-logo { left: 50%; top: 86.5%; width: 28.1%; transform: translate(-50%, -50%); }
+.js .thanks-logo.reveal, .js .thanks-logo.reveal.in { transform: translate(-50%, -50%); }
+
+footer.credit { text-align: center; font-size: 14px; color: #7E8E66; padding: 0 0 30px; background: var(--tint); }
+
+/* ---------- Responsive (1280 and down) ---------- */
+@media (max-width: 1360px) {
+  .swatches { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 0.6fr); }
+}
+@media (max-width: 1000px) {
+  .intro-grid, .direction-grid, .color-type { grid-template-columns: 1fr; }
+  .dir-cluster { --c: min(76vw, 480px); margin: 0 auto; }
+  .stats { grid-template-columns: 1fr; }
+  .icon-tiles { grid-template-columns: repeat(3, 1fr); }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .mock.big { grid-column: 1 / span 2; }
+  .mock.tall { grid-column: auto; }
+  .world .screen { height: auto; min-height: var(--screen-h); }
+  .bento { grid-template-rows: none; }
+  .mock .frame { flex: none; aspect-ratio: 3 / 2; }
+  .mock.tall .frame { aspect-ratio: 3/4; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps-path { display: none; }
+  .step:nth-child(even) { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js .reveal, .js .stat .pop { opacity: 1 !important; transform: none !important; }
+  .wm-options .strike path, .lockup .arrows path { stroke-dashoffset: 0 !important; }
+}
+html:not(.js) .slide { transition: none; }
